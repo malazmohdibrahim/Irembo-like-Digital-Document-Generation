@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: land-title-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: landadmin
+      POSTGRES_PASSWORD: landpassword
+      POSTGRES_DB: irembo-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
